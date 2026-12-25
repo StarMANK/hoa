@@ -131,7 +131,7 @@ const HIDE_APES = '.procession, .roam__walker { visibility: hidden !important; }
 // cell as content-owned and the apes standing in the open between cards were judged as
 // nobody's business. These are the same four selectors bandtext.mjs measures through, so
 // the two probes agree about who owns which pixel.
-const BANDS = '.chapter__copy, .join__card, .rule, .marks li';
+const BANDS = '.chapter__copy, .join__card, .marks li';
 
 // A covering layer at or above this effective alpha hides rather than veils, so it is
 // judged on coverage instead of contrast. .canopy--front and .canopy--near are authored at
@@ -140,8 +140,8 @@ const BANDS = '.chapter__copy, .join__card, .rule, .marks li';
 const OPAQUE = 0.9;
 
 const TEXT =
-  '.hero h1, .hero .lead, .hero .body-copy, .cta, .rail__item, .scroll-hint, ' +
-  '.chapter__copy p, .chapter__title, .join h2, .join__card p, .rule p, .section-head h2';
+  '.hero h1, .hero .lead, .header a, ' +
+  '.chapter__copy p, .chapter__title, .join h2, .join__card p';
 
 const differs = (a, b, p) =>
   Math.abs(a.d[p] - b.d[p]) + Math.abs(a.d[p + 1] - b.d[p + 1]) + Math.abs(a.d[p + 2] - b.d[p + 2]) > 6;
@@ -207,6 +207,12 @@ for (const [label, vp, scrollFrac] of [
         // being measured is a page nobody ever sees, and the foliage-over-words check ends up
         // probing words that are not there. Only the looping ambient and walk animations are
         // worth sampling at a chosen phase.
+        // Motion (useScroll) animations are bound to ViewTimeline / scroll
+        // progress: setting an absolute currentTime throws for them. Pin only
+        // DocumentTimeline (CSS) animations; scroll-driven ones stay as-is.
+        if (a.timeline && a.timeline.constructor?.name !== 'DocumentTimeline') {
+          continue;
+        }
         const oneShot = iter !== Infinity && Number.isFinite(iter);
         if (oneShot && Number.isFinite(dur) && dur > 0) {
           a.currentTime = dur;

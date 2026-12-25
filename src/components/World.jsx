@@ -1,5 +1,4 @@
 import { Fragment } from 'react';
-import { marqueeWords, marqueeWordsAlt } from '../data/content.js';
 import { RoamLayer } from './Apes.jsx';
 
 // Deterministic noise: the canopy must not reshuffle on every render, or the
@@ -214,34 +213,6 @@ export function ForegroundFronds() {
       <svg viewBox="0 0 400 400" preserveAspectRatio="xMinYMin meet" className="frond-frame__svg">
         <path fill="currentColor" d={frond(40, -30, 300, 62, 97, 12)} />
       </svg>
-    </div>
-  );
-}
-
-export function ScrollMeter() {
-  return (
-    <div className="scroll-meter" aria-hidden="true">
-      <div className="scroll-meter__fill" />
-    </div>
-  );
-}
-
-function MarqueeRow({ words, variant }) {
-  const run = [...words, ...words, ...words, ...words];
-  return (
-    <div className={`seam__row seam__row--${variant}`} aria-hidden="true">
-      {run.map((word, index) => (
-        <span key={`${variant}-${word}-${index}`}>{word} /</span>
-      ))}
-    </div>
-  );
-}
-
-export function Seam() {
-  return (
-    <div className="seam" aria-hidden="true">
-      <MarqueeRow words={marqueeWords} variant="a" />
-      <MarqueeRow words={marqueeWordsAlt} variant="b" />
     </div>
   );
 }

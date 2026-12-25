@@ -23,7 +23,7 @@ async function ambientMotion(page, ms) {
     // reduce and moving otherwise.
     Array.from(
       document.querySelectorAll(
-        '.roam__walker, .procession__walker, .seam__row--a, .hero__kicker .dot',
+        '.roam__walker, .procession__walker, .hero__kicker',
       ),
     ).map((node) => {
         const r = node.getBoundingClientRect();
@@ -50,7 +50,7 @@ const rmMoving = await ambientMotion(rmPage, 1800);
 const rmReport = await rmPage.evaluate(() => {
   const cs = getComputedStyle(document.documentElement);
   // Everything that must be readable without motion.
-  const probes = ['.hero__kicker', '.hero__title .word', '.hero__actions .cta', '.hero__blurb', '.chapter__copy', '.chapter__body', '.stat__label', '.join__card', '.join__meta', '.rule__num', '.genre__name'];
+  const probes = ['.hero__kicker', '.hero__title .word', '.hero__actions a', '.chapter__copy', '.chapter__body', '.stat__label', '.join__card', '.join__meta'];
   const unreadable = [];
   for (const sel of probes) {
     document.querySelectorAll(sel).forEach((node) => {
@@ -143,7 +143,7 @@ stops.forEach((s, i) => console.log(`  ${String(i + 1).padStart(2)}. ${s}`));
 console.log(`focus stops without a visible ring: ${noRing}`);
 
 // Enter must reach the Discord invite.
-await kbPage.evaluate(() => document.querySelector('.hero__actions a')?.focus());
+await kbPage.evaluate(() => document.querySelector('.hero a[href*="discord"]')?.focus());
 const focusedHref = await kbPage.evaluate(() => document.activeElement?.getAttribute('href'));
 console.log('hero primary CTA href when focused:', focusedHref);
 if (focusedHref !== 'https://discord.gg/E7xcUNAGFD') {

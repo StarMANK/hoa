@@ -137,7 +137,7 @@ for (const [label, vp, target] of [
 
   if (override) {
     await page.addStyleTag({
-      content: `.trail, .join, .section--dark { background: rgba(3, 4, 5, ${override}) !important; }`,
+      content: `.trail, .join { background: rgba(3, 4, 5, ${override}) !important; }`,
     });
     await page.waitForTimeout(300);
   }
@@ -189,7 +189,7 @@ for (const [label, vp, target] of [
     // kawanan is designed to pass behind (see the mobile note in world.css),
     // and a walker sampled under its blurred panel read 1.10:1 - true, and
     // not the band's problem. Same "behind a card, not judged" deal as above.
-    for (const el of document.querySelectorAll('.chapter__copy, .join__card, .rule, .marks li, .rail')) {
+    for (const el of document.querySelectorAll('.chapter__copy, .join__card, .marks li')) {
       const r = el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8) continue;
       if (r.bottom < 0 || r.top > innerHeight) continue;
@@ -200,7 +200,7 @@ for (const [label, vp, target] of [
 
   const texts = await page.evaluate(() => {
     const out = [];
-    for (const el of document.querySelectorAll('.trail p, .trail h2, .trail h3, .trail li, .trail .trail__label, .join p, .join h2, .section--dark p, .section--dark h2')) {
+    for (const el of document.querySelectorAll('.trail p, .trail h2, .trail h3, .trail li, .join p, .join h2')) {
       const r = el.getBoundingClientRect();
       if (r.width < 24 || r.height < 10) continue;
       if (r.top < 2 || r.bottom > innerHeight - 2) continue;
