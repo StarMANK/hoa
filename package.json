@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "gates": "npm run gate:apes && npm run gate:apescroll && npm run gate:a11y && npm run gate:bandtext && npm run gate:canopy && npm run gate:hue",
@@ -15,10 +15,9 @@
     "gate:bandtext": "node scripts/bandtext.mjs",
     "gate:canopy": "node scripts/canopydepth.mjs",
     "gate:hue": "node scripts/huecheck.mjs",
-    "shots": "node scripts/shoot.mjs && node scripts/marks.mjs && node scripts/settle.mjs && node scripts/trailshots.mjs",
     "favicon": "node scripts/favicon.mjs",
-    "apeshape": "node scripts/apeshape.mjs",
-    "heroimg": "node scripts/heroimg.mjs"
+    "heroimg": "node scripts/heroimg.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -27,7 +26,6 @@
     "@vitejs/plugin-react": "^4.3.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "cn": "^0.5.2",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "react": "^19.0.0",
@@ -39,8 +37,12 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "jsdom": "^26.0.0",
     "playwright-core": "^1.65.1",
-    "vitest": "^2.1.8"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   }
 }

@@ -75,25 +75,9 @@ Individual gates:
 | `gate:bandtext` | Text stays legible while apes cross behind content bands. |
 | `gate:canopy` | The canopy veil adds depth without erasing the subject. |
 | `gate:hue` | The page is achromatic, accent is exactly logo white, mobile included. |
-| `gate:mask` | The procession's dissolve gradient matches predicted maths, column by column. |
-| `gate:fold` | Enough apes are visible in the first viewport, before any scroll. |
-| `gate:hint` | The hero scroll cue is legible. |
-| `gate:proclegible` | Brighter apes never sit under legible text without being behind it. |
-| `gate:procspeed` | Walkers actually travel across a full stride cycle (not a stalled transform). |
-| `gate:travel` | Scroll-driven transforms move while the section is on screen. |
 | `gate:a11y` | Reduced motion leaves nothing invisible; landmarks and labels hold. |
-| `gate:railclear` | The chapter rail never sits on content at 1000-1920px, and never over the footer on touch. |
 
-Everything else in `scripts/` is a measurement tool from the work, kept because
-they are how a regression gets diagnosed rather than guessed: `audit.mjs`
-(box overlap on mobile), `overlap.mjs`, `fold`-family (`abmobile.mjs`,
-`mobilestack.mjs`), the trail-light family (`threadbead.mjs`, `threadpixels.mjs`,
-`threadrows.mjs`, `threadvisible.mjs`, `threadlook.mjs`, `beadbox.mjs`),
-`herolife.mjs`, `procmask.mjs`, `proccover.mjs`, `palette.mjs`, `probe.mjs`
-(horizontal overflow), `apeshape.mjs` (the ape silhouettes authoring tool whose
-paths get copied into `src/components/Apes.jsx`), and the screenshot tools
-(`shoot.mjs`, `marks.mjs`, `sections.mjs`, `settle.mjs`, `trailshots.mjs`,
-`hero.mjs`).
+Everything else in `scripts/` is the asset tooling: `favicon.mjs` (byte-stable icon generation) and `heroimg.mjs` (hero wordmark downscale). Helpers live in `scripts/lib/{contrast,visibility}.mjs`.
 
 The probes that need Chromium take the binary from `CHROME_PATH`, defaulting to
 the locally Playwright-installed Chromium. On systems whose Chromium needs extra
@@ -106,15 +90,23 @@ index.html            head, fonts, favicon links
 hoa_logo.png          the real logo, source of the palette and the favicon
 public/               favicon.png, apple-touch-icon.png
 src/
-  main.jsx            mount
-  App.jsx             page assembly, scroll progress, nav
-  data/content.js     all copy and data (discord, chapters, symbols, ...)
+  main.tsx            mount
+  App.tsx             page assembly, scroll progress, nav
+  types.ts            shared interfaces (NavItem, BrandData, HeroData, JoinData, FooterData)
+  data/content.ts     all copy and data (discord, chapters, symbols, ...)
   components/
-    Apes.jsx          silhouette walkers + roam layer (authored paths)
-    World.jsx         canopy, hero, seam marquee, kinetic type
-    Sections.jsx      trail chapters, data band, genres, rules, join, footer
-    Marks.jsx         old symbol art (gorilla, triangle, spade)
+    Apes.tsx          silhouette walkers + roam layer (authored paths)
+    World.tsx         canopy, hero plate, kinetic type
+    Marks.tsx         old symbol art (gorilla, triangle, spade)
+    sections/         one component per file: Header, Hero, MarqueeBand,
+                      Manifesto, Trail, Chapter, SymbolGrid, DataBand, Stat,
+                      Genres, Rules, Join, Footer
+    ui/               shadcn/Magic UI primitives (Base UI render API)
+  hooks/useMotion.ts  reduced motion, active section, pointer vars, scroll glow
+  lib/utils.ts        cn()
   assets/             hero-logo.png (downscaled wordmark; npm run heroimg)
-  styles/             tokens.css (measured palette), world.css, trail.css, base.css
-scripts/              browser probes; npm run gates / gate:* / shots
+  styles/             world.css (canopy/roam), apes.css (hero/procession),
+                      cards.css (chapters/stats/join), reduced-motion.css (last)
+  index.css           @theme, :root, @layer base, imports domain styles
+scripts/              browser probes; npm run gates / gate:*
 ```

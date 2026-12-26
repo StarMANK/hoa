@@ -1,0 +1,30 @@
+/* Reduced motion is final: imported last so it wins the cascade.
+   The generic reset and the walker parking both live here. */
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001s !important; animation-iteration-count: 1 !important;
+      transition-duration: 0.001s !important; scroll-behavior: auto !important;
+    }
+    .carve { stroke-dasharray: none; stroke-dashoffset: 0; }
+    .mark-dot { opacity: 1; }
+  }
+/* The apes are the subject, so switching motion off must not delete them. Two
+   things conspire to do exactly that: the generic reset in base.css collapses
+   every animation to one frame, which parks each walker at its final keyframe
+   offscreen at 125vw, and the scroll hook returns early under reduce, so
+   --scroll-progress never leaves 0 and the below-the-fold gate keeps them at
+   opacity 0. They are instead stood still and spread across the viewport.
+   This block lives at the end of world.css so it wins the cascade against the
+   .roam__walker rule above. */
+@media (prefers-reduced-motion: reduce) {
+  .roam__walker {
+    animation: none !important;
+    transform: translate3d(var(--rest, 40vw), 0, 0);
+    opacity: calc(var(--roam-fade, var(--fade, 0.4)) * 1);
+  }
+  .roam__bob,
+  .procession__walker,
+  .procession__bob { animation: none !important; }
+}
